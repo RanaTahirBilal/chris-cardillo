@@ -1,5 +1,4 @@
 /* Christopher Cardillo. Editorial type system. */
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap');
 
 :root{
   --ink:#15181B;
@@ -171,7 +170,7 @@ blockquote{margin:0;padding:0}
 .gal .tall img{aspect-ratio:4/5}
 .gal figcaption{padding:.8rem 0 0}
 .gal .span2{grid-column:span 2}
-@media (max-width:759px){.gal .span2{grid-column:span 1}}
+@media (max-width:899px){.gal .span2{grid-column:span 1}}
 
 /* links out */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
@@ -195,7 +194,7 @@ blockquote{margin:0;padding:0}
 .site-foot .note{max-width:44ch;font-size:.78rem;color:rgba(246,242,235,.56);margin:1.6rem 0 0}
 
 /* ---------- mobile ---------- */
-@media (max-width:759px){
+@media (max-width:899px){
   .site-head{position:static}
   .nav{flex-direction:column;align-items:stretch;gap:.2rem;padding-block:.7rem}
   .nav ul{
@@ -222,3 +221,100 @@ blockquote{margin:0;padding:0}
   font-family:var(--ui);font-size:.85rem;padding:.75rem 1.1rem;text-decoration:none;
 }
 .skip:focus{left:0;color:var(--paper)}
+
+/* ---------- added components ---------- */
+
+/* screen reader only */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* anchor offset under the sticky header */
+:target{scroll-margin-top:92px}
+
+/* breadcrumb */
+.crumb{background:var(--paper-2);border-bottom:1px solid var(--line);
+  font-family:var(--ui);font-size:.78rem;letter-spacing:.04em}
+.crumb div{padding-block:.72rem}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb a:hover{color:var(--acc-ink);text-decoration:underline}
+.crumb span[aria-hidden]{color:var(--muted);padding-inline:.45rem}
+.crumb span[aria-current]{color:var(--ink)}
+
+/* measure control: body copy never runs wider than comfortable */
+.cols > div > p, .cols > div > ul, .cols > div > ol, .cols > div > dl,
+.tint .wrap > p, section > .wrap > p{max-width:68ch}
+.aside{font-size:.92rem;color:var(--muted);margin-top:1rem;max-width:42ch}
+.deep .aside,.page-head .aside{color:rgba(246,242,235,.68)}
+.muted{color:var(--muted)}
+.deep .muted{color:rgba(246,242,235,.7)}
+
+/* definition lists */
+.defs{margin:0}
+.defs dt{font-family:var(--disp);font-size:1.18rem;line-height:1.25;padding-top:1.15rem;
+  border-top:1px solid var(--line);margin-top:1.15rem}
+.defs dt:first-child{border-top:0;margin-top:0;padding-top:0}
+.defs dd{margin:.5rem 0 0;color:var(--muted);font-size:.99rem;max-width:62ch}
+.deep .defs dt{border-top-color:var(--line-deep)}
+.deep .defs dd{color:rgba(246,242,235,.8)}
+
+/* question and answer */
+.qas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));
+  gap:clamp(1.4rem,3vw,2.6rem);margin-top:2.6rem}
+.qa{border-top:1px solid var(--line);padding-top:1.2rem}
+.qa h3{font-size:1.12rem;margin-bottom:.55rem}
+.qa p{font-size:.97rem;color:var(--muted);margin:0;max-width:60ch}
+.deep .qa{border-top-color:var(--line-deep)}
+.deep .qa p{color:rgba(246,242,235,.8)}
+
+/* address block */
+.addr{font-family:var(--ui);font-size:1rem;line-height:1.85;letter-spacing:.01em}
+.addr a{font-weight:500}
+.deep .addr{color:rgba(246,242,235,.9)}
+.deep .addr a{color:var(--acc-lift)}
+
+/* footer, expanded */
+.foot-grid{display:grid;grid-template-columns:1.3fr .7fr .7fr 1.1fr;gap:1.8rem 2.4rem;align-items:start}
+.foot-brand strong{font-family:var(--disp);font-size:1.2rem;color:var(--paper);display:block;
+  font-weight:400;margin-bottom:.4rem}
+.foot-brand span{display:block;line-height:1.6}
+.foot-h{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(246,242,235,.5);
+  margin:0 0 .7rem}
+.site-foot nav ul{list-style:none;margin:0;padding:0}
+.site-foot nav li{margin-bottom:.42rem}
+.site-foot nav a{color:rgba(246,242,235,.82);text-decoration:none}
+.site-foot nav a:hover{color:var(--acc-lift);text-decoration:underline}
+.foot-addr{margin:0;line-height:1.7;color:rgba(246,242,235,.82)}
+.site-foot .note{border-top:1px solid var(--line-deep);padding-top:1.4rem;margin-top:2.2rem;max-width:88ch}
+
+@media (max-width:959px){ .foot-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:559px){ .foot-grid{grid-template-columns:1fr} }
+
+/* print */
+@media print{
+  .site-head,.crumb,.more,.band,.skip{display:none !important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .deep,.tint,.page-head,.hero{background:#fff !important;color:#000 !important}
+  .deep h1,.deep h2,.deep h3,.deep p,.page-head h1,.page-head .lede,.hero-copy h1,.hero-copy .lede{color:#000 !important}
+  section{padding-block:1.2rem;break-inside:avoid}
+  .cols,.cols-even,.hero-grid{display:block}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#444}
+  .site-foot{background:#fff;color:#000;border-top:1pt solid #000}
+  .site-foot a{color:#000}
+}
+
+
+/* tap targets on small screens */
+@media (max-width:899px){
+  .site-foot nav li{margin-bottom:0}
+  .site-foot nav a{display:inline-flex;align-items:center;min-height:42px}
+  .crumb a,.crumb span[aria-current]{display:inline-flex;align-items:center;min-height:40px}
+  .crumb div{padding-block:.2rem}
+  .more a{padding-block:1.5rem}
+}
+/* the primary nav never pushes the page wider than the viewport */
+.nav ul{min-width:0}
+.nav{max-width:100%}
+
+/* any link on a dark field takes the light accent, so this cannot regress */
+.deep a,.page-head a,.hero a,.site-foot a{color:var(--acc-lift)}
+.deep a:hover,.page-head a:hover,.hero a:hover{color:var(--paper)}
