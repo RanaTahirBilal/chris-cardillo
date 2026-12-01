@@ -87,7 +87,7 @@ section{padding-block:clamp(3.4rem,8vw,7rem)}
 .hero-copy h1{color:var(--paper)}
 .hero-copy .lede{color:rgba(246,242,235,.84);max-width:34ch;margin-top:1.4rem;font-weight:300}
 .hero-fig{position:relative;overflow:hidden;background:#241015;min-height:100%}
-.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(.95) contrast(1.02)}
+.hero-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;filter:saturate(.95) contrast(1.02)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:1.6rem 2.6rem;margin-top:2.4rem;padding-top:1.6rem;
   border-top:1px solid var(--line-deep)}
 .hero-meta div{min-width:7rem}
@@ -120,8 +120,8 @@ figure{margin:0}
 figcaption{font-family:var(--ui);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;
   color:var(--muted);margin-top:.85rem}
 .deep figcaption{color:rgba(246,242,235,.6)}
-.band{position:relative;overflow:hidden}
-.band img{width:100%;max-height:min(68vh,620px);object-fit:cover;object-position:50% 28%}
+.band{position:relative;overflow:hidden;background:var(--deep-2)}
+.band img{width:100%;aspect-ratio:1.9/1;max-height:min(72vh,780px);object-fit:cover;object-position:50% 0%}
 
 /* quote */
 blockquote{margin:0;padding:0}
@@ -163,14 +163,13 @@ blockquote{margin:0;padding:0}
 .deep .plain li{border-top-color:var(--line-deep);color:rgba(246,242,235,.82)}
 
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
-  gap:clamp(1rem,2.4vw,1.8rem);margin-top:2.6rem}
-.gal figure{background:var(--paper-2)}
-.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.gal .tall img{aspect-ratio:4/5}
-.gal figcaption{padding:.8rem 0 0}
-.gal .span2{grid-column:span 2}
-@media (max-width:899px){.gal .span2{grid-column:span 1}}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;
+  gap:clamp(1.4rem,3vw,2.2rem) clamp(1rem,2.4vw,1.8rem);margin-top:2.6rem}
+.gal figure{background:var(--paper-2);margin:0}
+.gal img{width:100%;height:auto;display:block}
+.gal figcaption{padding:.75rem .1rem 0}
+@media (max-width:899px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:559px){.gal{grid-template-columns:1fr}}
 
 /* links out */
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);
