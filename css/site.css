@@ -317,3 +317,35 @@ blockquote{margin:0;padding:0}
 /* any link on a dark field takes the light accent, so this cannot regress */
 .deep a,.page-head a,.hero a,.site-foot a{color:var(--acc-lift)}
 .deep a:hover,.page-head a:hover,.hero a:hover{color:var(--paper)}
+
+/* ---------- responsiveness pass ---------- */
+
+/* reading measure: the timeline and the footer note were running past 100 characters on wide screens */
+.tl h3,.tl p{max-width:66ch}
+.site-foot .note{max-width:72ch}
+
+/* small uppercase labels were dropping to 11.2px on narrow phones */
+@media (max-width:480px){
+  .eyebrow,.facts span,.foot-h,.hero-meta span,.attrib,figcaption{font-size:.76rem}
+  .crumb{font-size:.8rem}
+}
+
+/* very narrow phones: keep the hero figures and type from feeling cramped */
+@media (max-width:359px){
+  :root{--gut:16px}
+  .hero-meta{gap:1.1rem 1.6rem}
+  .hero-meta b{font-size:1.35rem}
+  .years li{font-size:.74rem;padding:.34rem .6rem}
+}
+
+/* between the stacked layout and the full two column layout, keep the columns from pinching */
+@media (min-width:900px) and (max-width:1100px){
+  .cols{gap:clamp(1.6rem,3vw,2.6rem)}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+}
+
+/* ultra wide: stop the bands and the hero from becoming a wall of photograph */
+@media (min-width:1900px){
+  .band img{max-height:620px}
+  .hero-grid{min-height:min(78vh,720px)}
+}
