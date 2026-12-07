@@ -1,4 +1,4 @@
+# This site has moved to https://thetopprofessional.com/christopher-cardillo/
+# Pages are kept reachable so existing links and search results redirect correctly.
 User-agent: *
 Allow: /
-
-Sitemap: https://ranatahirbilal.github.io/chris-cardillo/sitemap.xml
